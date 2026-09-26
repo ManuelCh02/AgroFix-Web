@@ -23,14 +23,12 @@
             </a>
         </header>
 
-        <form class="panel__content" action="#" method="post">
+        <form class="panel__content" id="use-register-form" action="#">
             <div class="panel__body">
                 <div class="field">
                     <label class="field__label" for="uso-maquina">Máquina</label>
                     <select class="field__control field__control--select" id="uso-maquina" name="maquina" required>
                         <option value="" disabled selected>Selecciona una máquina</option>
-                        <!-- Las opciones se cargarán desde la base de datos (data/maquinas.json) -->
-                        <option value="FU-0H">FU-0H · Fumigadora Jacto Arbus 400</option>
                     </select>
                 </div>
 
@@ -49,11 +47,11 @@
                 <div class="field">
                     <label class="field__label" for="uso-horas">Horas de uso</label>
                     <div class="stepper">
-                        <button class="stepper__btn" type="button" aria-label="Restar 0,5 horas" aria-controls="uso-horas">
+                        <button class="stepper__btn" type="button" data-step="down" aria-label="Restar 0,5 horas" aria-controls="uso-horas">
                             <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
                         </button>
                         <input class="field__control stepper__input" id="uso-horas" name="horas" type="number" inputmode="decimal" min="0.5" max="24" step="0.5" value="1" required aria-describedby="uso-horas-hint">
-                        <button class="stepper__btn" type="button" aria-label="Sumar 0,5 horas" aria-controls="uso-horas">
+                        <button class="stepper__btn" type="button" data-step="up" aria-label="Sumar 0,5 horas" aria-controls="uso-horas">
                             <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                         </button>
                     </div>
@@ -74,5 +72,7 @@
             </div>
         </form>
     </main>
+
+    <script type="module" src="../assets/js/registrar-uso.js"></script>
 </body>
 </html>

@@ -1,5 +1,4 @@
 /* ------------------------- NAVBAR ------------------------- */
-/* Mobile: barra inferior fija. Tablet: menú lateral compacto. Desktop: menú lateral completo. */
 .navbar {
     position: fixed;
     right: 0;
@@ -50,7 +49,6 @@
     font-weight: var(--weight-bold);
 }
 
-/* Indicador superior de la sección activa */
 .navbar__link[aria-current="page"]::before {
     content: "";
     position: absolute;
@@ -93,7 +91,6 @@
         height: auto;
     }
 
-    /* "Más" queda al final del menú */
     .navbar__list li:last-child {
         margin-top: auto;
     }

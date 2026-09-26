@@ -23,21 +23,9 @@
             </a>
         </header>
 
-        <form class="panel__content" action="#" method="post">
+        <form class="panel__content" id="failure-resolve-form" action="#">
             <div class="panel__body">
-                <section class="card" aria-labelledby="falla-resumen-title">
-                    <header class="card__header">
-                        <span class="badge badge--code">FU-0H</span>
-                        <span class="badge badge--danger">Crítica</span>
-                    </header>
-                    <h2 id="falla-resumen-title" class="card__title">Bomba y boquillas</h2>
-                    <p class="card__text">La bomba no genera presión; las boquillas no tienen caudal.</p>
-                    <p class="card__text">
-                        Reportada el <time datetime="09-21">21 sep</time>
-                        <span aria-hidden="true">·</span>
-                        Detenida: Sí
-                    </p>
-                </section>
+                <section class="card" id="falla-resumen" aria-labelledby="falla-resumen-title"></section>
 
                 <div class="field">
                     <label class="field__label" for="resolver-fecha">Fecha de solución</label>
@@ -82,5 +70,7 @@
             </div>
         </form>
     </main>
+
+    <script type="module" src="../assets/js/resolver-falla.js"></script>
 </body>
 </html>

@@ -12,7 +12,6 @@
     background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235B6357' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center;
     border: 1px solid var(--border-input);
     border-radius: var(--radius-lg);
-    /* 16px evita el zoom automático en iOS */
     font-size: var(--m-text-input);
     transition: border-color 0.2s ease;
 }

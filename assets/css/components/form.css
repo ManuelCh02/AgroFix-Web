@@ -1,5 +1,4 @@
 /* ------------------------- FORMULARIOS ------------------------- */
-/* Componentes reutilizables: campo, fila de campos, campo con unidad, stepper, opciones y casilla. */
 .field {
     display: flex;
     flex-direction: column;
@@ -7,7 +6,6 @@
     min-width: 0;
 }
 
-/* Un <fieldset class="field"> se ve igual que un campo normal */
 fieldset.field {
     border: 0;
 }
@@ -47,7 +45,6 @@ legend.field__label + * {
     border: 1px solid var(--border-input);
     border-radius: var(--radius-lg);
     color: var(--text);
-    /* 16px evita el zoom automático en iOS */
     font-size: var(--m-text-input);
     color-scheme: light;
     transition: border-color 0.2s ease;
@@ -82,14 +79,12 @@ legend.field__label + * {
     resize: vertical;
 }
 
-/* Dos campos lado a lado que se apilan si no hay espacio */
 .field-row {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: var(--space-4);
 }
 
-/* Campo con unidad al inicio ($) o al final (h) */
 .affix {
     position: relative;
 }
@@ -122,7 +117,6 @@ legend.field__label + * {
     padding-right: 40px;
 }
 
-/* Stepper: [ - ] [ valor ] [ + ] */
 .stepper {
     display: grid;
     grid-template-columns: var(--control-h-m) 1fr var(--control-h-m);
@@ -154,15 +148,12 @@ legend.field__label + * {
     appearance: textfield;
 }
 
-/* Oculta las flechas nativas del input numérico */
 .stepper__input::-webkit-inner-spin-button,
 .stepper__input::-webkit-outer-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
 
-/* Opciones excluyentes (radio) con estilo de botón */
-/* Tantas columnas iguales como opciones haya */
 .choice-group {
     display: grid;
     grid-auto-columns: minmax(0, 1fr);
@@ -208,7 +199,6 @@ legend.field__label + * {
     --choice-border: var(--warn-fill);
 }
 
-/* El radio queda invisible pero sigue siendo accesible y enfocable */
 .choice__input {
     position: absolute;
     inset: 0;
@@ -250,7 +240,6 @@ legend.field__label + * {
     outline-offset: 2px;
 }
 
-/* Casilla de verificación en una fila completa (roja por defecto, verde con --ok) */
 .check {
     --check-bg: var(--bad-bg);
     --check-border: var(--bad-fill);

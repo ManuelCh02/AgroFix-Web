@@ -47,7 +47,7 @@
 
     <header class="page-header index__header">
         <h1 class="page-header__title">AgroFix</h1>
-        <time class="index__header-date" datetime="09-17">Martes 17 de septiembre</time>
+        <time class="index__header-date" id="index-date"></time>
     </header>
 
     <main class="page-main">
@@ -100,41 +100,12 @@
         <section class="index__review" aria-labelledby="review-title">
             <header class="section-header">
                 <h2 id="review-title" class="section-header__title">Requieren revisión</h2>
-                <span class="counter" aria-label="3 máquinas">3</span>
+                <span class="counter" id="review-counter" aria-label="0 máquinas">0</span>
             </header>
-            <ul class="card-grid">
-                <li>
-                    <article class="card card--link">
-                        <header class="card__header">
-                            <span class="badge badge--code">FU-0H</span>
-                            <span class="badge badge--danger">Urgente</span>
-                        </header>
-                        <h3 class="card__title"><a class="card__link" href="./pages/maquina.html?id=FU-0H">Fumigadora Jacto Arbus 400</a></h3>
-                        <p class="card__text">Falla crítica abierta</p>
-                    </article>
-                </li>
-                <li>
-                    <article class="card card--link">
-                        <header class="card__header">
-                            <span class="badge badge--code">FU-0H</span>
-                            <span class="badge badge--danger">Urgente</span>
-                        </header>
-                        <h3 class="card__title"><a class="card__link" href="./pages/maquina.html?id=FU-0H">Fumigadora Jacto Arbus 400</a></h3>
-                        <p class="card__text">Falla crítica abierta</p>
-                    </article>
-                </li>
-                <li>
-                    <article class="card card--link">
-                        <header class="card__header">
-                            <span class="badge badge--code">FU-0H</span>
-                            <span class="badge badge--danger">Urgente</span>
-                        </header>
-                        <h3 class="card__title"><a class="card__link" href="./pages/maquina.html?id=FU-0H">Fumigadora Jacto Arbus 400</a></h3>
-                        <p class="card__text">Falla crítica abierta</p>
-                    </article>
-                </li>
-            </ul>
+            <ul class="card-grid" id="review-list"></ul>
         </section>
     </main>
+
+    <script type="module" src="./assets/js/main.js"></script>
 </body>
 </html>

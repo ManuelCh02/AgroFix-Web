@@ -51,35 +51,20 @@
 
     <main class="page-main">
         <div class="segmented" role="group" aria-label="Filtrar fallas por estado">
-            <button class="segmented__btn" type="button" aria-pressed="true">
-                Abiertas <span class="segmented__count">2</span>
+            <button class="segmented__btn" type="button" aria-pressed="true" data-estado="abierta">
+                Abiertas <span class="segmented__count">0</span>
             </button>
-            <button class="segmented__btn" type="button" aria-pressed="false">
-                Resueltas <span class="segmented__count">4</span>
+            <button class="segmented__btn" type="button" aria-pressed="false" data-estado="resuelta">
+                Resueltas <span class="segmented__count">0</span>
             </button>
         </div>
 
         <section class="fallas__list-section" aria-labelledby="fallas-list-title">
             <h2 id="fallas-list-title" class="visually-hidden">Fallas abiertas</h2>
-            <ul class="card-grid">
-                <li>
-                    <article class="card">
-                        <header class="card__header">
-                            <span class="badge badge--code">FU-0H</span>
-                            <span class="badge badge--danger">Crítica</span>
-                        </header>
-                        <h3 class="card__title">Bomba y boquillas</h3>
-                        <p class="card__text fallas__card-description">La bomba no genera presión; las boquillas no tienen caudal.</p>
-                        <p class="fallas__card-meta">
-                            <time datetime="09-21">21 sep</time>
-                            <span aria-hidden="true">·</span>
-                            Detenida: Sí
-                        </p>
-                        <a class="btn btn--primary fallas__card-btn" href="./resolver-falla.html?id=1">Resolver falla</a>
-                    </article>
-                </li>
-            </ul>
+            <ul class="card-grid" id="failures-list"></ul>
         </section>
     </main>
+
+    <script type="module" src="../assets/js/fallas.js"></script>
 </body>
 </html>

@@ -50,33 +50,17 @@
     </header>
 
     <main class="page-main">
-        <form class="maquinas__search" role="search" action="#">
+        <form class="maquinas__search" id="machines-search-form" role="search" action="#">
             <label class="visually-hidden" for="maquinas-search">Buscar máquinas</label>
             <input class="maquinas__search-input" id="maquinas-search" name="q" type="search" placeholder="Buscar por código o nombre" autocomplete="off">
         </form>
 
         <section aria-labelledby="maquinas-list-title">
             <h2 id="maquinas-list-title" class="visually-hidden">Listado de máquinas</h2>
-            <ul class="card-grid">
-                <li>
-                    <article class="card card--link">
-                        <header class="card__header">
-                            <span class="badge badge--code">FU-0H</span>
-                            <span class="badge badge--ok">Operativa</span>
-                        </header>
-                        <h3 class="card__title"><a class="card__link" href="./maquina.html?id=FU-0H">Fumigadora Jacto Arbus 400</a></h3>
-                        <p class="card__text">Sin fallas abiertas</p>
-                        <div class="maquinas__card-stats">
-                            <span class="maquinas__card-hours">3.414 h</span>
-                            <span class="maquinas__card-maint">Mant: faltan 88 h</span>
-                        </div>
-                        <div class="progress" role="progressbar" aria-label="Avance hacia el próximo mantenimiento" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82">
-                            <span class="progress__fill" style="--progress: 82%"></span>
-                        </div>
-                    </article>
-                </li>
-            </ul>
+            <ul class="card-grid" id="machines-list-container"></ul>
         </section>
     </main>
+
+    <script type="module" src="../assets/js/maquinas.js"></script>
 </body>
 </html>

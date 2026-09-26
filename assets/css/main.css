@@ -180,6 +180,7 @@ body {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-card-m);
+    height: auto;
 }
 
 .card__header {
@@ -270,6 +271,10 @@ body {
     }
 
     .card-grid {
+        /* width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3); */
         grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
         gap: var(--space-4);
     }
@@ -295,4 +300,25 @@ body {
         grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
         gap: var(--space-5);
     }
+}
+
+.badge--warn {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: var(--space-4);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    text-align: center;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-card-m);
+}
+
+.empty-state a {
+    color: inherit;
+    font-weight: 600;
 }

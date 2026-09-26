@@ -23,14 +23,12 @@
             </a>
         </header>
 
-        <form class="panel__content" action="#" method="post">
+        <form class="panel__content" id="maintenance-register-form" action="#">
             <div class="panel__body">
                 <div class="field">
                     <label class="field__label" for="mant-maquina">Máquina</label>
                     <select class="field__control field__control--select" id="mant-maquina" name="maquina" required>
                         <option value="" disabled selected>Selecciona una máquina</option>
-                        <!-- Las opciones se cargarán desde la base de datos (data/maquinas.json) -->
-                        <option value="FU-0H">FU-0H · Fumigadora Jacto Arbus 400</option>
                     </select>
                 </div>
 
@@ -93,5 +91,7 @@
             </div>
         </form>
     </main>
+
+    <script type="module" src="../assets/js/registrar-mantenimiento.js"></script>
 </body>
 </html>

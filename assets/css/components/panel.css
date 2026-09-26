@@ -1,8 +1,4 @@
 /* ------------------------- PANEL ------------------------- */
-/* Vista tipo panel (registrar uso, detalle de máquina...).
-   Mobile: pantalla completa. Tablet y desktop: panel centrado. */
-
-/* Sin menú de navegación: se anula el espacio reservado para la barra inferior */
 body.panel-page {
     padding: 0;
     background: var(--bg-sidebar);
@@ -34,7 +30,6 @@ body.panel-page {
     font-weight: var(--weight-bold);
 }
 
-/* Contenedor opcional (p. ej. un <form>) que agrupa cuerpo y pie */
 .panel__content {
     display: flex;
     flex: 1;
@@ -49,7 +44,7 @@ body.panel-page {
     padding: var(--space-5) var(--space-4) var(--space-6);
 }
 
-/* Acción principal siempre visible al fondo en mobile */
+
 .panel__footer {
     position: sticky;
     bottom: 0;
