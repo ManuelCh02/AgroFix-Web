@@ -3,28 +3,6 @@
     margin-bottom: var(--space-4);
 }
 
-.maquinas__search-input {
-    width: 100%;
-    height: var(--control-h-m);
-    -webkit-appearance: none;
-    appearance: none;
-    padding: 0 var(--space-4) 0 44px;
-    background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%235B6357' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center;
-    border: 1px solid var(--border-input);
-    border-radius: var(--radius-lg);
-    font-size: var(--m-text-input);
-    transition: border-color 0.2s ease;
-}
-
-.maquinas__search-input::placeholder {
-    color: var(--text-muted);
-}
-
-.maquinas__search-input:focus-visible {
-    border-color: var(--brand-focus);
-    outline-offset: 0;
-}
-
 /* ------------------------- TARJETA DE MÁQUINA ------------------------- */
 .maquinas__card-stats {
     display: flex;
@@ -50,12 +28,6 @@
     .maquinas__search {
         max-width: 420px;
         margin-bottom: var(--space-6);
-    }
-
-    .maquinas__search-input {
-        height: var(--control-h);
-        border-radius: var(--radius-md);
-        font-size: var(--text-base);
     }
 }
 

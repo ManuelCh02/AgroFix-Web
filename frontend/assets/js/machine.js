@@ -1,5 +1,5 @@
-import { LOAD_ERROR, deleteMachine, getFailures, getMachine, getMaintenances, getUses } from "./utils/api.mjs";
-import { SEVERIDADES, SISTEMAS, escapeHTML, formatDate, formatHours, getParam } from "./utils/helpers.mjs";
+import { LOAD_ERROR, deleteMachine, deleteMaintenance, deleteUse, getFailures, getMachine, getMaintenances, getUses } from "./utils/api.mjs";
+import { SEVERIDADES, SISTEMAS, escapeHTML, formatDate, formatHours, getParam, setFlash, showToast } from "./utils/helpers.mjs";
 import { getMachineSummary } from "./utils/machine-status.mjs";
 
 const nodes = {
@@ -9,6 +9,7 @@ const nodes = {
     stats: document.getElementById("maquina-stats"),
     history: document.getElementById("maquina-history"),
     timeline: document.getElementById("maquina-timeline"),
+    filter: document.getElementById("maquina-filter"),
     edit: document.getElementById("maquina-edit"),
     delete: document.getElementById("maquina-delete"),
 }
@@ -18,6 +19,10 @@ if (Object.values(nodes).some((node) => !node)) {
 }
 
 const icon = (type) => document.getElementById(`icon-${type}`).innerHTML
+
+const machineCode = getParam("id")
+let events = []
+let activeType = "todo"
 
 function renderStats({ maint }) {
     const maintValue = maint.vencido ? `Vencido hace ${formatHours(-maint.restantes)} h` : `Faltan ${formatHours(maint.restantes)} h`
@@ -44,6 +49,8 @@ function renderStats({ maint }) {
 function useEvent(use) {
     return {
         type: "uso",
+        id: use.id,
+        deletable: true,
         fecha: use.fecha,
         creado: use.creado,
         badges: `<span class="badge badge--ok">Uso</span>`,
@@ -70,6 +77,8 @@ function failureEvent(failure) {
 function maintenanceEvent(maintenance) {
     return {
         type: "mant",
+        id: maintenance.id,
+        deletable: true,
         fecha: maintenance.fecha,
         creado: maintenance.creado,
         badges: `<span class="badge badge--info">Mantenimiento</span>`,
@@ -79,15 +88,31 @@ function maintenanceEvent(maintenance) {
 }
 
 // Une usos, fallas y mantenimientos en un solo historial, del más reciente al más antiguo.
-function renderTimeline(uses, failures, maintenances) {
-    const events = [
+function buildEvents(uses, failures, maintenances) {
+    return [
         ...uses.map(useEvent),
         ...failures.map(failureEvent),
         ...maintenances.map(maintenanceEvent),
     ].sort((a, b) => b.fecha.localeCompare(a.fecha) || b.creado - a.creado)
+}
 
-    nodes.timeline.innerHTML = events.length
-        ? events.map((event) => `
+// Los usos y mantenimientos se pueden eliminar si se registraron por error. Las fallas
+// no, porque su resolución cambia el estado de la máquina y deben quedar en el historial.
+function deleteButton(event) {
+    if (!event.deletable) return ""
+    const label = event.type === "uso" ? "uso" : "mantenimiento"
+    return `<button class="timeline__delete" type="button" data-delete="${event.type}" data-id="${event.id}">Eliminar ${label}</button>`
+}
+
+function renderTimeline() {
+    const visible = activeType === "todo" ? events : events.filter((event) => event.type === activeType)
+
+    nodes.filter.querySelectorAll("[data-type]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.type === activeType))
+    })
+
+    nodes.timeline.innerHTML = visible.length
+        ? visible.map((event) => `
             <li class="timeline__item">
                 <span class="timeline__marker timeline__marker--${event.type}">${icon(event.type)}</span>
                 <article class="timeline__content">
@@ -97,9 +122,10 @@ function renderTimeline(uses, failures, maintenances) {
                     </header>
                     <h3 class="timeline__title">${escapeHTML(event.title)}</h3>
                     <p class="timeline__meta">${escapeHTML(event.meta)}</p>
+                    ${deleteButton(event)}
                 </article>
             </li>`).join("")
-        : `<li class="empty-state">Sin registros todavía.</li>`
+        : `<li class="empty-state">${events.length ? "No hay registros de este tipo." : "Sin registros todavía."}</li>`
 }
 
 function renderMissing(message) {
@@ -129,24 +155,14 @@ async function renderMachine(machine) {
     })
     nodes.edit.href = `./register-machine.html?id=${param}`
 
-    // La eliminación borra también el historial, por eso se pide confirmación.
-    nodes.delete.addEventListener("click", async () => {
-        if (!window.confirm(`¿Eliminar ${machine.codigo} y todo su historial? Esta acción no se puede deshacer.`)) return
-
-        try {
-            await deleteMachine(machine.codigo)
-            window.location.href = "./machines.html"
-        } catch (error) {
-            window.alert(error.message)
-        }
-    })
-
+    events = buildEvents(uses, failures, maintenances)
     renderStats(summary)
-    renderTimeline(uses, failures, maintenances)
+    renderTimeline()
 }
 
-try {
-    const machine = await getMachine(getParam("id"))
+// Consulta de nuevo la máquina: tras eliminar un uso cambian el horómetro y el estado.
+async function loadMachine() {
+    const machine = await getMachine(machineCode)
 
     if (machine) {
         await renderMachine(machine)
@@ -154,6 +170,52 @@ try {
         document.title = "AgroFix | Máquina no encontrada"
         renderMissing("Máquina no encontrada")
     }
+}
+
+// La eliminación borra también el historial, por eso se pide confirmación.
+nodes.delete.addEventListener("click", async () => {
+    if (!window.confirm(`¿Eliminar ${machineCode} y todo su historial? Esta acción no se puede deshacer.`)) return
+
+    try {
+        await deleteMachine(machineCode)
+        setFlash(`Máquina ${machineCode} eliminada.`)
+        window.location.href = "./machines.html"
+    } catch (error) {
+        showToast(error.message, "error")
+    }
+})
+
+nodes.filter.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-type]")
+    if (!btn) return
+    activeType = btn.dataset.type
+    renderTimeline()
+})
+
+// Delegación de eventos: un solo listener atiende los botones de todo el historial.
+nodes.timeline.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-delete]")
+    if (!btn) return
+
+    const isUse = btn.dataset.delete === "uso"
+    const question = isUse
+        ? "¿Eliminar este uso? Sus horas se descontarán del horómetro."
+        : "¿Eliminar este mantenimiento? El horómetro de la máquina no cambia."
+    if (!window.confirm(question)) return
+
+    btn.disabled = true
+    try {
+        await (isUse ? deleteUse(btn.dataset.id) : deleteMaintenance(btn.dataset.id))
+        await loadMachine()
+        showToast(isUse ? "Uso eliminado. Horómetro actualizado." : "Mantenimiento eliminado.")
+    } catch (error) {
+        btn.disabled = false
+        showToast(error.message, "error")
+    }
+})
+
+try {
+    await loadMachine()
 } catch {
     renderMissing(LOAD_ERROR)
 }

@@ -1,0 +1,234 @@
+/* ------------------------- ENCABEZADO Y PERIODO ------------------------- */
+.reportes__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.reportes__period {
+    margin-bottom: var(--space-2);
+}
+
+.reportes__range {
+    margin-bottom: var(--space-4);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+.reportes__section {
+    margin-top: var(--space-8);
+}
+
+/* ------------------------- INDICADORES (KPI) ------------------------- */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+}
+
+.kpi {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card-m);
+}
+
+.kpi__label {
+    color: var(--text-muted);
+    font-size: var(--text-overline);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-overline);
+    text-transform: uppercase;
+}
+
+.kpi__value {
+    font-family: var(--font-mono);
+    font-size: var(--m-text-appbar);
+    font-weight: var(--weight-semibold);
+    line-height: 1.2;
+}
+
+.kpi__hint {
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+}
+
+.kpi__hint--alert {
+    color: var(--bad-text);
+    font-weight: var(--weight-semibold);
+}
+
+/* ------------------------- LEYENDA ------------------------- */
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-3);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+.chart-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.chart-legend__swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.chart-legend__swatch--preventivo,
+.bar__segment--preventivo { background: var(--chart-preventive); }
+.chart-legend__swatch--correctivo,
+.bar__segment--correctivo { background: var(--chart-corrective); }
+.chart-legend__swatch--reparaciones,
+.bar__segment--reparaciones { background: var(--chart-repairs); }
+
+/* ------------------------- GRÁFICA DE BARRAS HORIZONTALES ------------------------- */
+.bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card-m);
+}
+
+.bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-1) var(--space-3);
+    align-items: center;
+}
+
+.bar__label {
+    overflow: hidden;
+    font-size: var(--text-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bar__value {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    text-align: right;
+}
+
+.bar__track {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 2px;                 /* Separación de 2px entre segmentos apilados */
+    height: 12px;
+}
+
+.bar__segment {
+    width: var(--w);
+    min-width: 2px;
+    height: 100%;
+}
+
+.bar__segment:first-child { border-radius: 4px 0 0 4px; }
+.bar__segment:last-child  { border-radius: 0 4px 4px 0; }
+.bar__segment:only-child  { border-radius: 4px; }
+
+.bar__segment--single { background: var(--chart-single); }
+
+/* Área de interacción mayor que la marca: toda la fila resalta al pasar el cursor */
+.bar:hover .bar__label {
+    color: var(--brand);
+    font-weight: var(--weight-semibold);
+}
+
+/* ------------------------- TABLA ------------------------- */
+.table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card-m);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+}
+
+.data-table th,
+.data-table td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--border-divider);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.data-table th {
+    color: var(--text-muted);
+    font-size: var(--text-overline);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-overline);
+    text-transform: uppercase;
+}
+
+.data-table .num {
+    font-family: var(--font-mono);
+    text-align: right;
+}
+
+.data-table tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+.data-table tfoot td {
+    border-bottom: 0;
+    font-weight: var(--weight-bold);
+}
+
+/* ------------------------- TABLET ------------------------- */
+@media (min-width: 768px) {
+    .reportes__period {
+        max-width: 460px;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: var(--space-4);
+    }
+
+    .kpi {
+        padding: var(--space-5);
+        border-radius: var(--radius-card);
+    }
+
+    .kpi__value {
+        font-size: var(--text-kpi);
+    }
+
+    .bar-chart {
+        padding: var(--space-5);
+        border-radius: var(--radius-card);
+    }
+
+    .bar {
+        grid-template-columns: 220px minmax(0, 1fr) 120px;
+    }
+
+    .bar__track {
+        grid-column: auto;
+        grid-row: 1;
+        grid-column-start: 2;
+    }
+
+    .table-wrap {
+        border-radius: var(--radius-card);
+    }
+}

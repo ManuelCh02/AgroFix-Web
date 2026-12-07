@@ -1,5 +1,5 @@
 import { LOAD_ERROR, createUse, getMachines } from "./utils/api.mjs";
-import { fillMachineSelect, getParam, lockForm, nowTime, onFormSubmit, today } from "./utils/helpers.mjs";
+import { fillMachineSelect, getParam, lockForm, nowTime, onFormSubmit, setFlash, today } from "./utils/helpers.mjs";
 
 const useForm = document.getElementById("use-register-form")
 
@@ -21,6 +21,7 @@ useForm.querySelectorAll("[data-step]").forEach((btn) => {
 
 onFormSubmit(useForm, async (data) => {
     await createUse(data)
+    setFlash(`Uso de ${data.horas} h registrado. El horómetro se actualizó.`)
     window.location.href = `./machine.html?id=${encodeURIComponent(data.maquina)}`
 })
 

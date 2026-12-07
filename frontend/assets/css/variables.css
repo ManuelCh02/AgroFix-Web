@@ -104,8 +104,11 @@
   --purple-fill: #8A3585;
 
   /* ---------- Gráfica de costos ---------- */
-  --chart-preventive: var(--brand);
-  --chart-corrective: var(--warn-fill);
+  /* Validados con la guía de visualización (separación para daltonismo y luminosidad) */
+  --chart-preventive: #2F7A43;
+  --chart-corrective: #C98A1B;
+  --chart-repairs: #3C6AB8;
+  --chart-single: #3C6AB8;
 
   /* ---------- Notificación emergente ---------- */
   --toast-bg: #1B211A;

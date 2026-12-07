@@ -1,52 +1,14 @@
-.segmented {
+/* ------------------------- FILTROS ------------------------- */
+.fallas__toolbar {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-1);
+    gap: var(--space-3);
     margin-bottom: var(--space-4);
-    padding: var(--space-1);
-    background: var(--border-input);
-    border-radius: var(--radius-lg);
 }
 
-.segmented__btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-2);
-    min-height: var(--control-h);
-    border-radius: var(--radius-sm);
-    color: var(--text-seg);
-    font-size: var(--text-base);
-    font-weight: var(--weight-medium);
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.segmented__btn:hover {
-    color: var(--text);
-}
-
-.segmented__btn[aria-pressed="true"] {
-    background: var(--surface);
-    box-shadow: var(--shadow-seg);
-    color: var(--text);
-    font-weight: var(--weight-semibold);
-}
-
-.segmented__count {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 22px;
-    height: 20px;
-    padding: 0 6px;
-    border-radius: var(--radius-pill);
-    background: var(--surface-muted);
-    font-size: var(--text-xs);
-}
-
-.segmented__btn[aria-pressed="true"] .segmented__count {
-    background: var(--brand);
-    color: var(--brand-on);
+.fallas__filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
 }
 
 /* ------------------------- TARJETA DE FALLA ------------------------- */
@@ -71,13 +33,15 @@
 
 /* ------------------------- TABLET ------------------------- */
 @media (min-width: 768px) {
-    .segmented {
-        max-width: 360px;
+    .fallas__toolbar {
+        grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+        align-items: center;
+        gap: var(--space-4);
         margin-bottom: var(--space-6);
     }
 
-    .segmented__btn {
-        min-height: var(--control-h-sm);
+    .fallas__filters {
+        grid-template-columns: minmax(0, 1fr) 200px;
     }
 
     .fallas__card-description {
@@ -87,7 +51,7 @@
 
 /* ------------------------- DESKTOP ------------------------- */
 @media (min-width: 1024px) {
-    .segmented {
+    .fallas__toolbar {
         margin-bottom: var(--space-8);
     }
 }

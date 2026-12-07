@@ -37,6 +37,12 @@
 
             <section class="maquina__history" id="maquina-history" aria-labelledby="historial-title">
                 <h2 id="historial-title" class="section-header__title">Historial</h2>
+                <div class="segmented maquina__filter" id="maquina-filter" role="group" aria-label="Filtrar historial por tipo de registro">
+                    <button class="segmented__btn" type="button" aria-pressed="true" data-type="todo">Todo</button>
+                    <button class="segmented__btn" type="button" aria-pressed="false" data-type="uso">Usos</button>
+                    <button class="segmented__btn" type="button" aria-pressed="false" data-type="falla">Fallas</button>
+                    <button class="segmented__btn" type="button" aria-pressed="false" data-type="mant">Mant.</button>
+                </div>
                 <ol class="timeline" id="maquina-timeline"></ol>
             </section>
         </div>

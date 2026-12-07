@@ -31,3 +31,20 @@ function rejectMethod(): void
 {
     throw new ApiException('Método no permitido.', 405);
 }
+
+// Envía un archivo CSV para descargar. Incluye el BOM de UTF-8 para que Excel
+// muestre bien las tildes y usa ";" como separador, como espera Excel en español.
+function sendCsv(string $filename, array $header, array $rows): void
+{
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="' . $filename . '"');
+
+    $output = fopen('php://output', 'w');
+    fwrite($output, "\xEF\xBB\xBF");
+    fputcsv($output, $header, ';');
+    foreach ($rows as $row) {
+        fputcsv($output, $row, ';');
+    }
+    fclose($output);
+    exit;
+}

@@ -1,5 +1,5 @@
 import { LOAD_ERROR, getFailure, resolveFailure } from "./utils/api.mjs";
-import { SEVERIDADES, SISTEMAS, escapeHTML, formatDate, getParam, lockForm, onFormSubmit, today } from "./utils/helpers.mjs";
+import { SEVERIDADES, SISTEMAS, escapeHTML, formatDate, getParam, lockForm, onFormSubmit, setFlash, today } from "./utils/helpers.mjs";
 
 const resolveForm = document.getElementById("failure-resolve-form")
 const summaryNode = document.getElementById("falla-resumen")
@@ -38,6 +38,7 @@ const failureId = getParam("id")
 
 onFormSubmit(resolveForm, async (data) => {
     await resolveFailure(failureId, data)
+    setFlash("Falla marcada como resuelta.")
     window.location.href = "./failures.html"
 })
 

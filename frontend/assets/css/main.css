@@ -1,5 +1,8 @@
 @import url("variables.css");
 @import url("reset.css");
+@import url("components/segmented.css");
+@import url("components/search.css");
+@import url("components/toast.css");
 
 /* ------------------------- BASE (mobile first) ------------------------- */
 body {
@@ -144,6 +147,17 @@ body {
 
 .btn--danger:hover {
     background: var(--danger-hover);
+}
+
+.btn--outline {
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.btn--outline:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
 }
 
 /* Botón circular solo con ícono (cerrar, etc.) */

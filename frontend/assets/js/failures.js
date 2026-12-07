@@ -4,12 +4,15 @@ import { SEVERIDADES, SISTEMAS, escapeHTML, formatDate } from "./utils/helpers.m
 const failuresListNode = document.getElementById("failures-list")
 const listTitleNode = document.getElementById("fallas-list-title")
 const filterButtons = document.querySelectorAll("[data-estado]")
+const filterForm = document.getElementById("failures-filter-form")
 
-if (!failuresListNode || !listTitleNode || !filterButtons.length) {
+if (!failuresListNode || !listTitleNode || !filterButtons.length || !filterForm) {
     throw new Error("No se encontró el listado de fallas.")
 }
 
 let failures = []
+// Filtros activos: estado (botones), texto buscado y severidad.
+const filters = { estado: "abierta", q: "", severidad: "" }
 
 function renderCard(failure) {
     const severidad = SEVERIDADES[failure.severidad] ?? SEVERIDADES.leve
@@ -37,26 +40,46 @@ function renderCard(failure) {
         </li>`
 }
 
-function render(estado) {
-    const filtered = failures.filter((f) => f.estado === estado)
-    const label = estado === "abierta" ? "abiertas" : "resueltas"
+// Aplica la búsqueda y la severidad; el estado se filtra aparte para poder contar cada pestaña.
+function matchesSearch(failure) {
+    const term = filters.q.trim().toLowerCase()
+    const text = `${failure.maquina} ${failure.maquinaNombre} ${failure.descripcion} ${SISTEMAS[failure.sistema] ?? ""}`.toLowerCase()
+
+    return (!term || text.includes(term)) && (!filters.severidad || failure.severidad === filters.severidad)
+}
+
+function render() {
+    const matching = failures.filter(matchesSearch)
+    const filtered = matching.filter((f) => f.estado === filters.estado)
+    const label = filters.estado === "abierta" ? "abiertas" : "resueltas"
+    const hasFilters = filters.q.trim() || filters.severidad
 
     filterButtons.forEach((btn) => {
-        btn.setAttribute("aria-pressed", String(btn.dataset.estado === estado))
-        btn.querySelector(".segmented__count").textContent = failures.filter((f) => f.estado === btn.dataset.estado).length
+        btn.setAttribute("aria-pressed", String(btn.dataset.estado === filters.estado))
+        btn.querySelector(".segmented__count").textContent = matching.filter((f) => f.estado === btn.dataset.estado).length
     })
 
     listTitleNode.textContent = `Fallas ${label}`
     failuresListNode.innerHTML = filtered.length
         ? filtered.map(renderCard).join("")
-        : `<li class="empty-state">No hay fallas ${label}.</li>`
+        : `<li class="empty-state">${hasFilters ? `No hay fallas ${label} que coincidan con los filtros.` : `No hay fallas ${label}.`}</li>`
 }
 
-filterButtons.forEach((btn) => btn.addEventListener("click", () => render(btn.dataset.estado)))
+filterButtons.forEach((btn) => btn.addEventListener("click", () => {
+    filters.estado = btn.dataset.estado
+    render()
+}))
+
+filterForm.addEventListener("submit", (e) => e.preventDefault())
+filterForm.addEventListener("input", () => {
+    filters.q = filterForm.elements.q.value
+    filters.severidad = filterForm.elements.severidad.value
+    render()
+})
 
 try {
     failures = (await getFailures()).sort((a, b) => b.creado - a.creado)
-    render("abierta")
+    render()
 } catch {
     failuresListNode.innerHTML = `<li class="empty-state">${LOAD_ERROR}</li>`
 }

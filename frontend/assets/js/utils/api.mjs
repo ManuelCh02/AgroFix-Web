@@ -18,7 +18,11 @@ async function request(resource, { method = "GET", params = {}, body } = {}) {
         headers: body ? { "Content-Type": "application/json" } : undefined,
         body: body ? JSON.stringify(body) : undefined,
     })
-    const data = await response.json()
+    // Si PHP falla antes de responder JSON (por ejemplo, un error fatal), se muestra
+    // un mensaje claro en lugar del error de sintaxis del navegador.
+    const data = await response.json().catch(() => {
+        throw new Error("El servidor envió una respuesta inesperada. Revisa la configuración de PHP.")
+    })
 
     if (!response.ok) {
         const error = new Error(data.error ?? "No se pudo completar la operación.")
@@ -46,6 +50,7 @@ export const deleteMachine = (code) => request("machines", { method: "DELETE", p
 
 export const getUses = (machine) => request("usage-records", { params: { machine } })
 export const createUse = (body) => request("usage-records", { method: "POST", body })
+export const deleteUse = (id) => request("usage-records", { method: "DELETE", params: { id } })
 
 export const getFailures = (machine) => request("failures", { params: { machine } })
 export const getFailure = (id) => id ? findOne("failures", { id }) : Promise.resolve(null)
@@ -54,3 +59,13 @@ export const resolveFailure = (id, body) => request("failures", { method: "PUT",
 
 export const getMaintenances = (machine) => request("maintenances", { params: { machine } })
 export const createMaintenance = (body) => request("maintenances", { method: "POST", body })
+export const deleteMaintenance = (id) => request("maintenances", { method: "DELETE", params: { id } })
+
+export const getReport = (desde, hasta) => request("reports", { params: { desde, hasta } })
+
+// Enlace de descarga directa del reporte en CSV (lo abre el navegador, no fetch).
+export function getReportCsvUrl(desde, hasta) {
+    const url = new URL("reports.php", API_URL)
+    url.search = new URLSearchParams({ desde, hasta, format: "csv" })
+    return url.href
+}

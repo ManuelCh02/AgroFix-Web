@@ -21,11 +21,6 @@
     gap: var(--space-3);
 }
 
-.btn--outline {
-    color: var(--text-muted);
-    background: var(--surface);
-    border: 1px solid var(--border);
-}
 
 /* ------------------------- INDICADORES ------------------------- */
 .maquina__stats {
@@ -206,5 +201,36 @@
     .timeline__marker svg {
         width: 18px;
         height: 18px;
+    }
+}
+
+/* ------------------------- FILTRO Y ACCIONES DEL HISTORIAL ------------------------- */
+.maquina__filter .segmented__btn {
+    font-size: var(--text-sm);
+}
+
+.timeline__delete {
+    align-self: flex-start;
+    margin-top: var(--space-1);
+    padding: 2px 0;
+    color: var(--bad-text);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.timeline__delete:hover {
+    color: var(--danger-hover);
+}
+
+.timeline__delete:disabled {
+    color: var(--text-muted);
+    cursor: progress;
+}
+
+@media (min-width: 768px) {
+    .maquina__filter {
+        max-width: 420px;
     }
 }
