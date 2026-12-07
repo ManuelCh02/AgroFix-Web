@@ -91,10 +91,6 @@
         height: auto;
     }
 
-    .navbar__list li:last-child {
-        margin-top: auto;
-    }
-
     .navbar__link {
         height: auto;
         padding: var(--space-3) var(--space-1);

@@ -1,5 +1,5 @@
 import { LOAD_ERROR, createMachine, getMachine, updateMachine } from "./utils/api.mjs";
-import { getParam, lockForm, onFormSubmit } from "./utils/helpers.mjs";
+import { getParam, lockForm, onFormSubmit, setFlash } from "./utils/helpers.mjs";
 
 const machineForm = document.getElementById("machine-register-form")
 
@@ -48,5 +48,6 @@ if (editingCode) {
 
 onFormSubmit(machineForm, async (data) => {
     const machine = editingCode ? await updateMachine(editingCode, data) : await createMachine(data)
+    setFlash(editingCode ? "Cambios guardados." : `Máquina ${machine.codigo} registrada.`)
     goToMachine(machine.codigo)
 })

@@ -91,3 +91,10 @@ export function onFormSubmit(form, action) {
         }
     })
 }
+
+// Las notificaciones se exponen desde aquí porque todas las páginas importan este módulo;
+// así cualquier página muestra el mensaje pendiente que dejó la anterior.
+export { setFlash, showToast } from "./toast.mjs"
+
+export const formatMoney = (value) =>
+    new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(Number(value) || 0)

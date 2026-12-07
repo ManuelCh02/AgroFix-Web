@@ -2,6 +2,7 @@
 // Recurso /usage-records: jornadas de uso de las máquinas.
 //   GET  ?machine=  lista los usos (de una máquina si se indica)
 //   POST            registra un uso y suma sus horas al horómetro
+//   DELETE ?id=     elimina un uso registrado por error y descuenta sus horas del horómetro
 
 require_once __DIR__ . '/../includes/bootstrap.php';
 
@@ -49,6 +50,27 @@ switch ($_SERVER['REQUEST_METHOD']) {
                 ->execute([$hours, $machine]);
         });
         sendJson(['registrado' => true], 201);
+
+    case 'DELETE':
+        $id = requiredIdParam();
+
+        runInTransaction(function (PDO $connection) use ($id) {
+            // FOR UPDATE bloquea el registro para que dos eliminaciones simultáneas
+            // no descuenten las horas dos veces.
+            $statement = $connection->prepare('SELECT machine_code, hours FROM usage_records WHERE id = ? FOR UPDATE');
+            $statement->execute([$id]);
+            $record = $statement->fetch();
+
+            if (!$record) {
+                throw new ApiException('El registro de uso no existe.', 404);
+            }
+
+            $connection->prepare('DELETE FROM usage_records WHERE id = ?')->execute([$id]);
+            $connection
+                ->prepare('UPDATE machines SET hour_meter = GREATEST(0, hour_meter - ?) WHERE code = ?')
+                ->execute([$record['hours'], $record['machine_code']]);
+        });
+        sendJson(['eliminado' => true]);
 
     default:
         rejectMethod();

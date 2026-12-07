@@ -97,3 +97,30 @@ function requiredQueryParam(string $name): string
     }
     return $value;
 }
+
+// Fecha opcional de la URL en formato AAAA-MM-DD, usada en los filtros de los reportes.
+function optionalDateParam(string $name, string $default): string
+{
+    $value = trim((string) ($_GET[$name] ?? ''));
+
+    if ($value === '') {
+        return $default;
+    }
+
+    $date = DateTime::createFromFormat('!Y-m-d', $value);
+    if (!$date || $date->format('Y-m-d') !== $value) {
+        throw new ApiException("El parámetro $name no es una fecha válida.", 400);
+    }
+    return $value;
+}
+
+// Identificador numérico obligatorio de la URL (?id=).
+function requiredIdParam(): int
+{
+    $value = requiredQueryParam('id');
+
+    if (!ctype_digit($value) || (int) $value < 1) {
+        throw new ApiException('El parámetro id no es válido.', 400);
+    }
+    return (int) $value;
+}

@@ -144,3 +144,6 @@ vite.config.ts.timestamp-*
 
 # Paquete de entrega generado
 docs/delivery/
+
+# Configuración local de la base de datos (propia de cada equipo)
+backend/config/database.local.php

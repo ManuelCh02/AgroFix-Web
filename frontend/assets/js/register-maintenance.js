@@ -1,5 +1,5 @@
 import { LOAD_ERROR, createMaintenance, getMachines } from "./utils/api.mjs";
-import { fillMachineSelect, getParam, lockForm, onFormSubmit, today } from "./utils/helpers.mjs";
+import { fillMachineSelect, getParam, lockForm, onFormSubmit, setFlash, today } from "./utils/helpers.mjs";
 
 const maintenanceForm = document.getElementById("maintenance-register-form")
 
@@ -22,6 +22,7 @@ maquina.addEventListener("change", syncHorometro)
 
 onFormSubmit(maintenanceForm, async (data) => {
     await createMaintenance(data)
+    setFlash("Mantenimiento registrado.")
     window.location.href = `./machine.html?id=${encodeURIComponent(data.maquina)}`
 })
 

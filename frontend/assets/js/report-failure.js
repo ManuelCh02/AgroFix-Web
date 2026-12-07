@@ -1,5 +1,5 @@
 import { LOAD_ERROR, createFailure, getMachines } from "./utils/api.mjs";
-import { fillMachineSelect, getParam, lockForm, onFormSubmit, today } from "./utils/helpers.mjs";
+import { fillMachineSelect, getParam, lockForm, onFormSubmit, setFlash, today } from "./utils/helpers.mjs";
 
 const failureForm = document.getElementById("failure-report-form")
 
@@ -9,6 +9,7 @@ if (!failureForm) {
 
 onFormSubmit(failureForm, async (data) => {
     await createFailure({ ...data, fecha: today() })
+    setFlash(data.detenida === "si" ? "Falla reportada. La máquina quedó detenida." : "Falla reportada.")
     window.location.href = "./failures.html"
 })
 

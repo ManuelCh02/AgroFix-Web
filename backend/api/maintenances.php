@@ -2,6 +2,8 @@
 // Recurso /maintenances: mantenimientos preventivos y correctivos.
 //   GET  ?machine=  lista los mantenimientos (de una máquina si se indica)
 //   POST            registra un mantenimiento y actualiza el horómetro si es mayor
+//   DELETE ?id=     elimina un mantenimiento registrado por error
+//                   (el horómetro no cambia: pudo actualizarse después con otros registros)
 
 require_once __DIR__ . '/../includes/bootstrap.php';
 
@@ -55,6 +57,15 @@ switch ($_SERVER['REQUEST_METHOD']) {
                 ->execute([$hourMeter, $machine]);
         });
         sendJson(['registrado' => true], 201);
+
+    case 'DELETE':
+        $statement = getConnection()->prepare('DELETE FROM maintenances WHERE id = ?');
+        $statement->execute([requiredIdParam()]);
+
+        if ($statement->rowCount() === 0) {
+            throw new ApiException('El mantenimiento no existe.', 404);
+        }
+        sendJson(['eliminado' => true]);
 
     default:
         rejectMethod();
